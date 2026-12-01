@@ -1,0 +1,27 @@
+{
+  "name": "brote",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Brote unificado: tienda PWA del microhuerto, Mi huerto (agenda, calendario, diagnóstico, diario de fotos, luz de la ventana) y notificaciones push.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "iconos": "node herramientas/crear-iconos.js",
+    "verificar": "node test/verificar.js",
+    "verificar:migracion": "node test/migracion.js",
+    "verificar:navegador": "node test/navegador.js",
+    "verificar:todo": "node test/verificar.js && node test/migracion.js && node test/navegador.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.1",
+    "nodemailer": "^10.0.15"
+  },
+  "optionalDependencies": {
+    "@libsql/client": "^0.18.0"
+  }
+}

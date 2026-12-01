@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="huerto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas de la app – Brote</title>
+  <meta name="theme-color" content="#15352a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/pruebas.css">
+</head>
+<body>
+<header class="encabezado fijo">
+  <div class="contenedor barra">
+    <a class="marca" href="./"><img src="img/logo.svg" alt="" width="38" height="38"><span>Brote</span></a>
+    <a class="btn btn-chico" href="./#huerto">Ir a Mi huerto</a>
+  </div>
+</header>
+<main class="contenedor pagina-pruebas">
+  <h1>Pruebas de la aplicación</h1>
+  <p>Esta página revisa, en el dispositivo donde se abre, que Brote cumple las características de una Aplicación Web Progresiva y que sus funciones (Mi huerto, diario, luz de la ventana, avisos y modo sin conexión) están disponibles.</p>
+  <div class="marcador"><strong id="puntaje">…</strong><div><b>pruebas superadas</b><br><span id="plataforma"></span></div></div>
+
+  <h2>Pruebas automáticas</h2>
+  <ol id="lista" class="pruebas"></ol>
+
+  <h2>Pruebas de funcionamiento</h2>
+  <div class="funcionales">
+    <article>
+      <h3>Consejo de la guía</h3>
+      <p>Lee la tabla Consejos de la base de datos del servidor.</p>
+      <select id="f-dia" aria-label="Paso de la guía"></select>
+      <button class="btn btn-chico" id="f-consejo" type="button">Consultar</button>
+      <div id="r-consejo" role="status"></div>
+    </article>
+    <article>
+      <h3>Tarjeta para compartir</h3>
+      <p>Genera con canvas una tarjeta con una ilustración del huerto.</p>
+      <button class="btn btn-chico" id="f-tarjeta" type="button">Generar tarjeta</button>
+      <img id="tarjeta-prueba" alt="Tarjeta de prueba" hidden>
+      <button class="btn btn-claro btn-chico" id="f-compartir" type="button" hidden>Compartir tarjeta</button>
+      <div id="r-tarjeta" role="status"></div>
+    </article>
+    <article>
+      <h3>Notificación</h3>
+      <p>Muestra una notificación desde el Service Worker de la app.</p>
+      <button class="btn btn-chico" id="f-noti" type="button">Mostrar notificación</button>
+      <div id="r-noti" role="status"></div>
+    </article>
+  </div>
+  <p><a href="./">Volver a Brote</a> · <a href="cache-lab.html">Laboratorio de caché</a></p>
+</main>
+<script src="js/pruebas.js"></script>
+</body>
+</html>

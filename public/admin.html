@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="huerto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Administración – Brote</title>
+  <meta name="theme-color" content="#15352a">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<main class="contenedor admin">
+  <div class="admin-cabecera">
+    <h1>Administración de Brote</h1>
+    <button id="salir" class="btn btn-claro btn-chico" type="button" hidden>Cerrar sesión</button>
+  </div>
+  <form id="f-clave" class="admin-clave">
+    <input type="password" id="clave" placeholder="Clave de administrador" aria-label="Clave de administrador" autocomplete="current-password" required>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+  <div id="msg" role="status"></div>
+
+  <div id="panel" hidden>
+    <div class="resumen">
+      <div><strong id="n-pedidos">0</strong>Pedidos</div>
+      <div><strong id="n-consejos">0</strong>Consejos de la guía</div>
+      <div><strong id="n-suscripciones">0</strong>Suscripciones push</div>
+    </div>
+    <div class="pestanas" role="tablist">
+      <button class="btn btn-claro btn-chico" role="tab" data-p="pedidos" aria-selected="true">Pedidos</button>
+      <button class="btn btn-claro btn-chico" role="tab" data-p="consejos" aria-selected="false">Consejos de la guía</button>
+      <button class="btn btn-claro btn-chico" role="tab" data-p="push" aria-selected="false">Notificaciones push</button>
+    </div>
+
+    <section id="p-pedidos" class="admin-sec">
+      <h2>Pedidos</h2>
+      <p class="nota">Al cambiar el estado, el cliente recibe una notificación si pidió «Avisarme cuando cambie mi pedido».</p>
+      <div class="admin-limpieza">
+        <button type="button" class="btn btn-peligro btn-chico" data-estado="Cancelado">Borrar todos los cancelados</button>
+        <button type="button" class="btn btn-peligro btn-chico" data-estado="Entregado">Borrar todos los entregados</button>
+      </div>
+      <div class="tabla"><table id="tabla">
+        <thead><tr><th>Folio</th><th>Fecha</th><th>Cliente</th><th>Correo</th><th>Envío</th><th>Kits</th><th>Total</th><th>Pago</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <section id="p-consejos" class="admin-sec" hidden>
+      <h2>Consejos de la guía (tabla Consejos)</h2>
+      <p class="nota">Cada registro es un paso de la guía, de la siembra (0) a la cosecha (14). La app muestra a cada planta el paso que corresponde a su avance según su hierba, y es el consejo que llega en la notificación de la mañana. El cambio aparece la próxima vez que se abre la app.</p>
+      <div class="tabla"><table id="t-consejos">
+        <thead><tr><th>Paso</th><th>Etapa</th><th style="width:20%">Título</th><th style="width:38%">Consejo</th><th style="width:22%">Riego</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <section id="p-push" class="admin-sec" hidden>
+      <h2>Notificaciones push</h2>
+      <p id="push-stats" role="status"></p>
+      <form id="f-push" class="admin-push-form">
+        <label>Título <input name="titulo" maxlength="80" required value="Brote"></label>
+        <label>Mensaje <textarea name="cuerpo" maxlength="240" required>¡Ya llegó la nueva temporada de semillas! Revisa tu huerto y toma la foto de hoy.</textarea></label>
+        <label>Abrir en <select name="url">
+          <option value="/">Inicio</option>
+          <option value="/#huerto">Mi huerto</option>
+          <option value="/#diario">Diario</option>
+          <option value="/#comprar">Comprar</option>
+          <option value="/#seguimiento">Mi pedido</option>
+        </select></label>
+        <button class="btn" type="submit">Enviar a todos los suscritos</button>
+        <div id="push-msg" role="status"></div>
+      </form>
+      <h3 style="margin-top:2rem">Últimas notificaciones enviadas</h3>
+      <div class="tabla"><table id="t-notis">
+        <thead><tr><th>Fecha</th><th>Tipo</th><th>Título</th><th>Entregadas</th><th>Fallidas</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <h3 style="margin-top:2rem">Suscripciones (tabla Suscripciones)</h3>
+      <div class="tabla"><table id="t-sus">
+        <thead><tr><th>#</th><th>Plataforma</th><th>Plantas</th><th>Riego</th><th>Consejo</th><th>Pedidos vinculados</th><th>Último riego avisado</th><th>Último consejo</th><th>Registrada</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+  </div>
+</main>
+<script src="js/admin.js"></script>
+</body>
+</html>

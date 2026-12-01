@@ -1,0 +1,21 @@
+/* Página de pruebas de la app (C). Antes estaba en línea dentro de pruebas.html. */
+.pruebas{list-style:none;padding:0;display:grid;gap:.6rem;margin:1.5rem 0}
+.pruebas li{display:grid;grid-template-columns:2.2rem 1fr auto;gap:.8rem;align-items:start;background:var(--superficie);border:1px solid var(--linea);border-radius:12px;padding:.8rem 1rem}
+.pruebas .ic{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#9aa69f}
+.pruebas .ok .ic{background:#2f7d4f}.pruebas .mal .ic{background:#b42318}.pruebas .aviso .ic{background:#c4703f}
+.pruebas li.ok,.pruebas li.mal,.pruebas li.aviso{background:var(--superficie);color:var(--tinta);border-radius:12px;padding:.8rem 1rem}
+.pruebas h3{font-family:var(--sans);font-size:1rem;margin:0}
+.pruebas p{margin:.15rem 0 0;font-size:.9rem;color:var(--suave)}
+.pruebas .det{font-size:.85rem;font-weight:600;color:var(--primario);text-align:right;max-width:16rem}
+.marcador{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;background:var(--primario);color:#fff;border-radius:var(--radio);padding:1.2rem 1.5rem;margin-top:1rem}
+.marcador strong{font-family:var(--serif);font-size:2.4rem;color:var(--brote)}
+.funcionales{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1rem 0 2rem}
+.funcionales article{background:var(--superficie);border:1px solid var(--linea);border-radius:var(--radio);padding:1rem;display:grid;gap:.6rem;align-content:start}
+.funcionales h3{font-size:1.05rem;margin:0}
+.funcionales p{margin:0;font-size:.9rem;color:var(--suave)}
+#tarjeta-prueba{width:100%;border-radius:10px;border:1px solid var(--linea)}
+.pagina-pruebas{padding:2rem 0 3rem}
+.pagina-pruebas h1{font-size:clamp(1.8rem,4vw,2.6rem)}
+.pagina-pruebas h2{margin-top:2rem}
+.encabezado.fijo{position:static}
+@media(max-width:520px){.pruebas li{grid-template-columns:2rem 1fr}.pruebas .det{grid-column:2;text-align:left}}

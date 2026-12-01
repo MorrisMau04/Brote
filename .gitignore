@@ -1,0 +1,8 @@
+node_modules/
+# Solo la carpeta de datos del servidor (base y llaves). public/data/ sí se sube
+# (B ignoraba "data/" y por eso se perdió public/data/frases.json del laboratorio).
+/data/
+*.db
+*.db-shm
+*.db-wal
+.env

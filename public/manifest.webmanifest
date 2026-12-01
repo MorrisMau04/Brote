@@ -1,0 +1,30 @@
+{
+  "name": "Brote – Microhuerto para tu cocina",
+  "short_name": "Brote",
+  "description": "Kit de microhuerto: compra en línea y seguimiento de pedido; Mi huerto con agenda de riego, calendario, diagnóstico, diario de fotos, luz de la ventana y recordatorios.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7faf3",
+  "theme_color": "#15352a",
+  "lang": "es",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Mi huerto", "short_name": "Mi huerto", "description": "Qué toca hoy en tu huerto", "url": "./#huerto", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Diario de mi huerto", "short_name": "Diario", "description": "Toma la foto de hoy", "url": "./#diario", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Consultar mi pedido", "short_name": "Mi pedido", "description": "Ver el estado de tu pedido", "url": "./#seguimiento", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Pedir un kit", "short_name": "Pedir kit", "url": "./#comprar", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "img/capturas/escritorio.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Brote en computadora" },
+    { "src": "img/capturas/movil.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Brote en el teléfono" }
+  ]
+}
