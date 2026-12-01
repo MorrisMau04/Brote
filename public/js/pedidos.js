@@ -194,6 +194,10 @@
     if (r.ok) {
       local.guardar(clave, r.datos);
       mostrar(salida, true, texto(r.datos) + (r.desdeCache ? " · Sin conexión: es la última información guardada." : ""));
+      // Comprobante generado en el servidor (SSR): /pedido/:folio?correo=…
+      const enlace = Object.assign(document.createElement("a"), { className: "btn btn-claro btn-chico enlace-comprobante", textContent: "Ver comprobante" });
+      enlace.href = `pedido/${encodeURIComponent(r.datos.folio)}?correo=${encodeURIComponent(correo)}`;
+      salida.append(" ", enlace);
       if (!r.desdeCache) document.dispatchEvent(new CustomEvent("brote:pedido", { detail: { folio: r.datos.folio, correo } }));
     } else if ((r.sinRed || r.estado === 503) && local.leer(clave, null)) {
       const d = local.leer(clave, null);

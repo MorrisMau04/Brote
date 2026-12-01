@@ -1,0 +1,56 @@
+/* Brote – Estilos de las vistas generadas en el servidor (/pedido/:folio y /guia).
+   Usan las variables de estilos.css, así respetan los tres temas. */
+.vista-barra{background:var(--encabezado);border-bottom:1px solid var(--linea)}
+.vista-barra-int{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.vista-cuerpo{padding:2rem 0 1rem;max-width:860px}
+.vista-cuerpo section:not(.tarjeta){padding:0}
+.vista-tabla-caja{overflow-x:auto}
+.vista-tarjeta h1{font-size:clamp(1.8rem,4vw,2.4rem);margin:.2rem 0}
+.vista-tarjeta h2{font-size:1.25rem;margin:1.6rem 0 .6rem}
+.vista-encabezado{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.vista-estado{padding:.35rem .9rem;border-radius:var(--radio-btn);font-weight:700;background:var(--alterna);color:var(--primario)}
+.vista-estado.estado-entregado{background:var(--ok-fondo);color:var(--ok-tinta)}
+.vista-estado.estado-cancelado{background:var(--error-fondo);color:var(--error-tinta)}
+.vista-pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;list-style:none;padding:0;margin:1.4rem 0 .4rem;counter-reset:paso}
+.vista-pasos li{counter-increment:paso;text-align:center;font-size:.92rem;color:var(--suave);padding-top:2.2rem;position:relative;border-top:4px solid var(--linea)}
+.vista-pasos li::before{content:counter(paso);position:absolute;top:-.95rem;left:50%;transform:translateX(-50%);width:1.8rem;height:1.8rem;line-height:1.8rem;border-radius:50%;background:var(--superficie);border:2px solid var(--linea);font-weight:700}
+.vista-pasos li.hecho,.vista-pasos li.actual{color:var(--primario);border-top-color:var(--hoja)}
+.vista-pasos li.hecho::before{background:var(--hoja);border-color:var(--hoja);color:#fff}
+.vista-pasos li.actual::before{background:var(--brote);border-color:var(--hoja);color:var(--primario)}
+.vista-pasos li.actual{font-weight:700}
+.vista-datos{display:grid;grid-template-columns:max-content 1fr;gap:.45rem 1.2rem;margin:0}
+.vista-datos dt{font-weight:700;color:var(--suave)}
+.vista-datos dd{margin:0}
+.vista-tabla{width:100%;border-collapse:collapse;font-size:.97rem}
+.vista-tabla th,.vista-tabla td{padding:.6rem .7rem;border-bottom:1px solid var(--linea);text-align:left}
+.vista-tabla td:not(:first-child),.vista-tabla th:not(:first-child){text-align:right}
+.vista-tabla thead th{background:var(--alterna);color:var(--primario)}
+.vista-tabla tfoot th,.vista-tabla tfoot td{font-weight:700;font-size:1.1rem;border-bottom:0}
+.vista-tabla tfoot th{text-align:right}
+.vista-acciones{margin-top:1.4rem}
+.vista-form{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end;margin-top:1rem}
+.vista-form label{display:grid;gap:.3rem;flex:1 1 240px}
+.vista-form input{font:inherit;padding:.7rem .8rem;border:1px solid var(--linea);border-radius:var(--radio-chico)}
+.vista-intro{margin-bottom:1.5rem}
+.vista-intro h1{font-size:clamp(2rem,5vw,2.8rem);margin:.2rem 0 .6rem}
+.vista-etapa h2{font-size:1.4rem;margin:1.8rem 0 .8rem}
+.vista-consejos{list-style:none;padding:0;display:grid;gap:.8rem}
+.vista-consejos .tarjeta{border-left:5px solid var(--brote)}
+.vista-consejos h3{font-size:1.15rem;margin:.2rem 0 .3rem}
+.vista-dia{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--hoja)}
+.vista-riego{margin-top:.5rem;font-size:.93rem;color:var(--suave)}
+.vista-pie{padding:1rem 0 2.5rem;font-size:.85rem;color:var(--suave)}
+.enlace-comprobante{margin-left:.4rem;vertical-align:middle}
+@media (max-width:560px){
+  .vista-pasos li{font-size:.78rem}
+  .vista-datos{grid-template-columns:1fr}
+  .vista-datos dd{margin-bottom:.4rem}
+  .vista-tabla{font-size:.85rem}
+  .vista-tabla th,.vista-tabla td{padding:.5rem .35rem}
+  .vista-tabla tfoot th,.vista-tabla tfoot td{font-size:1rem}
+}
+@media print{
+  .vista-barra .btn,.vista-acciones,.vista-pie{display:none}
+  .vista-cuerpo{padding:0}
+  .tarjeta{border:0}
+}

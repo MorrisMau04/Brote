@@ -103,8 +103,9 @@ const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
     await esperar(() => pagina.$eval("#version", (e) => e.textContent.startsWith("Versión v")));
   });
   await prueba("Las cachés estatico y medios guardan la app, fotos y videos", async () => {
-    await esperar(() => pagina.evaluate(async () => (await caches.has("brote-estatico-v11")) && !!(await caches.match("/js/huerto.js")) && !!(await caches.match("/media/resumen.mp4"))), 15000);
-    const n = await pagina.evaluate(async () => (await (await caches.open("brote-estatico-v11")).keys()).length);
+    const estatico = "brote-estatico-" + fs.readFileSync(path.join(__dirname, "..", "public", "sw.js"), "utf8").match(/VERSION = "(\w+)"/)[1];
+    await esperar(() => pagina.evaluate(async (c) => (await caches.has(c)) && !!(await caches.match("/js/huerto.js")) && !!(await caches.match("/media/resumen.mp4")), estatico), 15000);
+    const n = await pagina.evaluate(async (c) => (await (await caches.open(c)).keys()).length, estatico);
     afirma(n >= 30, "pocas entradas en caché: " + n);
   });
   await prueba("Chrome no reporta errores de instalabilidad (manifest + service worker)", async () => {
@@ -218,6 +219,16 @@ const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
     await esperar(() => pagina.$$eval("#mis-pedidos .btn-mini", (l) => l.length === 1));
     await pagina.click("#mis-pedidos .btn-mini");
     await esperar(() => pagina.$eval("#estado", (e) => e.textContent.includes("Recibido")));
+  });
+  await prueba("«Ver comprobante» abre la vista generada en el servidor", async () => {
+    const href = await pagina.$eval("#estado .enlace-comprobante", (a) => a.href);
+    const folio = await pagina.$eval("#estado", (e) => e.textContent.match(/BR-[0-9A-F]{6}/)[0]);
+    const vista = await navegador.newPage();
+    await vista.goto(href, { waitUntil: "networkidle0" });
+    afirma((await vista.$eval("h1", (h) => h.textContent)) === folio, "folio en la vista");
+    afirma(await vista.$eval(".vista-pasos .actual", (li) => li.textContent === "Recibido"), "estado actual");
+    afirma(await vista.$eval("#imprimir", (b) => !b.hidden), "el script agrega el botón de imprimir");
+    await vista.close();
   });
   await prueba("Sin conexión el pedido queda en la cola y se envía solo al volver Internet (B + C)", async () => {
     await pagina.setOfflineMode(true);

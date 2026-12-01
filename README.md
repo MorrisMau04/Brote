@@ -1,6 +1,26 @@
-# Brote – aplicación unificada
+# Brote – PWA para cultivar hierbas en casa
 
-Tienda PWA del kit de microhuerto **Brote** (albahaca, cilantro y hierbabuena) que reúne en una sola aplicación los tres proyectos originales:
+**Aplicación publicada:** https://brote-1.onrender.com
+
+## Caso de estudio
+
+Mucha gente quiere tener hierbas frescas en casa, pero no tiene jardín ni experiencia, y las primeras plantas suelen morir por olvidar el riego, regar de más o tener poca luz. **Brote** vende un kit de microhuerto (albahaca, cilantro y hierbabuena) y acompaña a la persona desde la siembra hasta la cosecha con una aplicación web progresiva que se instala, funciona sin conexión y envía avisos.
+
+## Requisitos de la PWA y dónde se cumplen
+
+| Requisito | Cómo lo cumple Brote | Archivos |
+|---|---|---|
+| **Vistas generadas del lado del cliente** | JavaScript construye en el navegador las tarjetas de Mi huerto, el diario de fotos, los resultados de Mi ventana y la tabla del panel de administración. | `public/js/huerto.js`, `diario.js`, `luz.js`, `admin.js` |
+| **Vistas generadas del lado del servidor** | El servidor consulta la base y arma el HTML completo: el comprobante de pedido `/pedido/:folio?correo=…` y la guía de cultivo `/guia` (refleja al instante los consejos editados en el panel). | `src/rutas/vistas.js` |
+| **Datos locales** | localStorage (plantas, riegos, tema), sessionStorage (sesión del panel) e IndexedDB (fotos del diario). | `public/js/comun.js`, `huerto.js`, `diario.js`, `admin.js` |
+| **Datos remotos** | API REST con Express y base de datos en Turso (pedidos, consejos, suscripciones, notificaciones). | `src/rutas/`, `src/db.js` |
+| **Datos offline** | Service worker con Cache API (precarga, varias estrategias, video con rangos) y cola de pedidos sin conexión que se envía sola al volver la red. | `public/sw.js`, `public/js/cache.js`, `pedidos.js` |
+| **Notificaciones** | Web Push con llaves VAPID, sin librerías: recordatorio de riego, consejo del día, cambio de estado del pedido y avisos del administrador. | `src/webpush.js`, `src/push.js`, `public/js/push.js` |
+| **Elementos físicos del dispositivo** | Cámara para las fotos del diario (`capture="environment"`), GPS en «Luz de mi ventana» (`navigator.geolocation`) y menú nativo de compartir (Web Share). | `public/js/diario.js`, `luz.js` |
+
+## Origen del proyecto
+
+Esta aplicación reúne en una sola tres proyectos anteriores del equipo:
 
 | Origen | Aporte principal |
 |---|---|
@@ -44,10 +64,10 @@ Copia `.env.example` como `.env` para configurar la clave, el correo, Turso y la
 ## Pruebas
 
 ```bash
-npm run verificar               # 40 pruebas del servidor, protocolo Web Push (vector RFC 8291) y archivos de la PWA
+npm run verificar               # 43 pruebas del servidor, vistas SSR, protocolo Web Push (vector RFC 8291) y archivos de la PWA
 npm run verificar:migracion     # 4 pruebas: bases con los esquemas de A, B y C se actualizan sin perder datos
 npm i --no-save puppeteer-core
-npm run verificar:navegador     # 33 pruebas en Chromium real: instalación, Mi huerto, diario, pedidos sin conexión, push…
+npm run verificar:navegador     # 34 pruebas en Chromium real: instalación, Mi huerto, diario, pedidos sin conexión, push…
 ```
 
 `BROTE_DB=/ruta/brote.db npm run verificar:migracion` prueba además una base real (trabaja sobre una copia). En el dispositivo, `/pruebas.html` revisa las capacidades de la PWA.
@@ -67,19 +87,26 @@ brote/
 │   ├── correo.js             Confirmación por correo (A)
 │   ├── webpush.js            Protocolo Web Push sin dependencias (B)
 │   ├── push.js               Suscripciones, riego (B), consejo diario (C), pedidos, difusión
-│   └── rutas/                pedidos.js (tienda y consejos) · admin.js
+│   └── rutas/                pedidos.js (tienda y consejos) · admin.js · vistas.js (vistas SSR)
 ├── public/
 │   ├── index.html · admin.html · cache-lab.html · pruebas.html · offline.html
 │   ├── manifest.webmanifest · sw.js
-│   ├── css/                  estilos.css (3 temas) · admin.css · pruebas.css · cache-lab.css
+│   ├── css/                  estilos.css (3 temas) · admin.css · pruebas.css · cache-lab.css · vistas.css
 │   ├── js/                   tema, comun, datos-huerto (compartido con el servidor), ui, pwa,
-│   │                         pedidos, huerto, diario, luz, push, cache, cache-lab, admin, pruebas
+│   │                         pedidos, huerto, diario, luz, push, cache, cache-lab, admin, pruebas, vistas
 │   ├── data/frases.json      Recurso del laboratorio de caché
 │   ├── img/ (svg, galeria/, capturas/) · media/ (3 videos y carteles) · icons/
 ├── herramientas/             generar-recursos.py (C) · crear-iconos.js (A/B) · optimizar-medios.sh
 ├── test/                     verificar.js · migracion.js · navegador.js
 └── docs/INFORME-FUSION.md
 ```
+
+## Vistas generadas en el servidor
+
+| Ruta | Descripción |
+|---|---|
+| `GET /pedido/:folio?correo=` | Comprobante del pedido con datos de envío, línea de avance y total. Sin correo muestra un formulario; con un correo que no coincide responde 404. Se abre desde «Ver comprobante» en «Consulta tu pedido». |
+| `GET /guia` | Guía de cultivo con los 15 consejos de la tabla Consejos, agrupados por etapa. Enlazada en el pie de la página. |
 
 ## API
 
@@ -102,4 +129,4 @@ Copia el `brote.db` de A, B o C (y, de B, también `vapid.json`) en `DATA_DIR` y
 
 ## Desplegar
 
-Publica en un servicio con HTTPS (Render, Railway, Fly.io, VPS…), define `ADMIN_KEY`, `VAPID_SUBJECT`, `FORCE_HTTPS=1` y `NODE_ENV=production`, y usa un disco persistente para `DATA_DIR` **o** Turso (`TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN`; el paquete `@libsql/client` se instala como dependencia opcional). Al cambiar archivos de `public/`, sube `VERSION` en `public/sw.js` para que los usuarios reciban la versión nueva.
+La versión publicada usa **Render** (Web Service, `npm install` / `npm start`) con la base en **Turso**. En general: publica en un servicio con HTTPS (Render, Railway, Fly.io, VPS…), define `ADMIN_KEY`, `VAPID_SUBJECT`, `FORCE_HTTPS=1` y `NODE_ENV=production`, y usa un disco persistente para `DATA_DIR` **o** Turso (`TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN`; el paquete `@libsql/client` se instala como dependencia opcional). Al cambiar archivos de `public/`, sube `VERSION` en `public/sw.js` para que los usuarios reciban la versión nueva.

@@ -11,12 +11,14 @@
    Estrategias especiales:
      · Video: se sirve desde la copia con soporte de rangos para adelantar (B).
      · Navegación sin copia y sin red: offline.html (C).
+     · Las vistas del servidor (/pedido/…, /guia) van por "network first": se ven
+       actualizadas con red y se puede abrir la última copia sin conexión.
      · Laboratorio: la cabecera X-Estrategia elige entre 5 estrategias (B).
      · /api/admin y las peticiones POST/PUT/DELETE nunca se guardan.
    Push: muestra avisos con la app cerrada, abre la sección indicada y renueva
    la suscripción si el navegador la cambia (B, C).
    ========================================================================== */
-const VERSION = "v11";
+const VERSION = "v12";
 const ESTATICO = `brote-estatico-${VERSION}`;
 const MEDIOS = `brote-medios-${VERSION}`;
 const DINAMICO = `brote-dinamico-${VERSION}`;
@@ -31,9 +33,9 @@ const RAIZ = new URL(self.registration.scope).pathname;
 
 const PRECARGA = [
   "", "index.html", "offline.html", "cache-lab.html", "pruebas.html",
-  "css/estilos.css", "css/cache-lab.css", "css/pruebas.css",
+  "css/estilos.css", "css/cache-lab.css", "css/pruebas.css", "css/vistas.css",
   "js/tema.js", "js/comun.js", "js/datos-huerto.js", "js/ui.js", "js/pwa.js", "js/pedidos.js", "js/huerto.js",
-  "js/diario.js", "js/luz.js", "js/push.js", "js/cache.js", "js/cache-lab.js", "js/pruebas.js",
+  "js/diario.js", "js/luz.js", "js/push.js", "js/cache.js", "js/cache-lab.js", "js/pruebas.js", "js/vistas.js",
   "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
   "img/logo.svg", "img/etapa-0.svg", "img/etapa-1.svg", "img/etapa-2.svg", "img/etapa-3.svg", "img/kit.svg",
 ];

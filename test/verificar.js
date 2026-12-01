@@ -311,7 +311,39 @@ const esperar = async (cond, ms = 3000) => { const t = Date.now(); while (!cond(
     igual((await api("GET", "/api/consejos")).datos[3].Titulo, "¡Brotes a la vista!", "cambio guardado");
   });
 
-  console.log("\n7. Recordatorios de riego (B)");
+  console.log("\n7. Vistas generadas en el servidor (SSR)");
+  await prueba("El comprobante /pedido/:folio se genera en el servidor con los datos de la base", async () => {
+    const r = await api("POST", "/api/pedidos", { ...pedido, nombre: "Ana <b>Prueba</b>", cantidad: 3 });
+    const f = r.datos.folio;
+    const res = await fetch(`${base}/pedido/${f}?correo=ANA@example.com`);
+    igual(res.status, 200, "estado");
+    afirma(res.headers.get("content-type").startsWith("text/html"), "tipo HTML");
+    igual(res.headers.get("cache-control"), "no-store", "sin caché del navegador");
+    const html = await res.text();
+    afirma(html.startsWith("<!DOCTYPE html>") && html.includes(`<h1>${f}</h1>`), "folio en el título");
+    afirma(html.includes("Ana &lt;b&gt;Prueba&lt;/b&gt;") && !html.includes("<b>Prueba</b>"), "el nombre se escapa");
+    afirma(html.includes("Calle Falsa 123, Puebla") && html.includes("Transferencia") && html.includes("1,047.00"), "dirección, pago y total (3 × 349)");
+    afirma(html.includes('class="actual">Recibido'), "línea de avance en «Recibido»");
+    afirma(!/<script>(?!<)/.test(html.replace(/<script src=[^>]+><\/script>/g, "")), "sin scripts en línea");
+  });
+  await prueba("Comprobante: con otro correo responde 404 y sin correo muestra un formulario", async () => {
+    const f = (await api("POST", "/api/pedidos", pedido)).datos.folio;
+    const malo = await fetch(`${base}/pedido/${f}?correo=otra@example.com`);
+    igual(malo.status, 404, "correo equivocado");
+    afirma((await malo.text()).includes("No encontramos ese pedido"), "mensaje");
+    const sin = await (await fetch(`${base}/pedido/${f}`)).text();
+    afirma(sin.includes('<form method="get"') && !sin.includes("Calle Falsa"), "pide el correo sin mostrar datos");
+  });
+  await prueba("La guía /guia se genera en el servidor con los 15 consejos y refleja las ediciones", async () => {
+    const res = await fetch(`${base}/guia`);
+    igual(res.status, 200, "estado");
+    const html = await res.text();
+    igual((html.match(/<li class="tarjeta">/g) || []).length, 15, "consejos");
+    afirma(html.includes("¡Brotes a la vista!"), "muestra el consejo editado por el administrador");
+    afirma(html.includes("<h2>Siembra</h2>") && html.includes("<h2>Cosecha</h2>"), "agrupada por etapa");
+  });
+
+  console.log("\n8. Recordatorios de riego (B)");
   const hoy = "2026-11-15";
   await prueba("Valida el horario y las plantas que envía el cliente", async () => {
     igual((await api("POST", "/api/push/recordatorios", { endpoint: "https://nadie", activo: true })).status, 404, "sin suscripción");
@@ -339,7 +371,7 @@ const esperar = async (cond, ms = 3000) => { const t = Date.now(); while (!cond(
     igual(recibidos.length, 1, "no insiste");
   });
 
-  console.log("\n8. Consejo del día (C, adaptado a cada hierba)");
+  console.log("\n9. Consejo del día (C, adaptado a cada hierba)");
   await prueba("Planta de Mi huerto: el paso de la guía se escala con los días de la hierba", async () => {
     await api("POST", "/api/push/recordatorios", { endpoint: disp.sub.endpoint, activo: false, tz: 360,
       plantas: [{ nombre: "Albahaca", proximo: "2026-11-16", siembra: "2026-11-05", hierba: "albahaca" }], consejo: { activo: true, hora: "09:00" } });
@@ -365,7 +397,7 @@ const esperar = async (cond, ms = 3000) => { const t = Date.now(); while (!cond(
     igual(dispC.descifrar(paraC[0].cuerpo).titulo, "Día 5 de tu huerto · Riega desde abajo", "título");
   });
 
-  console.log("\n9. Administración de avisos");
+  console.log("\n10. Administración de avisos");
   await prueba("Difundir exige la clave de administrador", async () => {
     igual((await api("POST", "/api/admin/push/difundir", { titulo: "Hola", cuerpo: "Mundo" })).status, 401, "sin clave");
     igual((await api("GET", "/api/admin/push")).status, 401, "estadísticas sin clave");
@@ -395,7 +427,7 @@ const esperar = async (cond, ms = 3000) => { const t = Date.now(); while (!cond(
     igual((await api("POST", "/api/push/baja", { endpoint: dispC.sub.endpoint })).datos.borradas, 1, "C");
   });
 
-  console.log("\n10. Límites de intentos (A, con los parámetros de C)");
+  console.log("\n11. Límites de intentos (A, con los parámetros de C)");
   await prueba("Tras 5 claves incorrectas el administrador queda bloqueado (429), aun con la clave correcta", async () => {
     const otra = await crearApp(configPrueba({ RATE_LIMIT: "1" }));
     const s2 = await new Promise((r) => { const s = otra.app.listen(0, () => r(s)); });

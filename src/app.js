@@ -2,6 +2,7 @@
    Brote – Composición de la aplicación
    crearApp(config) prepara la base (migraciones), monta seguridad, archivos
    estáticos, API pública, push y administración, y devuelve la app de Express.
+   Las vistas de /pedido/:folio y /guia se generan en el servidor (src/rutas/vistas.js).
    La usan server.js (producción) y las pruebas (test/), cada una con su configuración.
    ========================================================================== */
 const path = require("path");
@@ -13,6 +14,7 @@ const { crearCorreo } = require("./correo");
 const { montarPush } = require("./push");
 const { rutasPedidos } = require("./rutas/pedidos");
 const { rutasAdmin } = require("./rutas/admin");
+const { rutasVistas } = require("./rutas/vistas");
 
 async function crearApp(config) {
   const db = await abrirBase({ dataDir: config.dataDir, turso: config.turso });
@@ -39,6 +41,7 @@ async function crearApp(config) {
   const correo = crearCorreo(config);
 
   rutasPedidos(app, { db, config, correo, lim });
+  rutasVistas(app, { db, config, lim }); // vistas generadas en el servidor (SSR)
   app.use("/api/push", lim.push);
   app.use("/api/admin", lim.admin);
   const avisos = await montarPush(app, db, admin, config);
